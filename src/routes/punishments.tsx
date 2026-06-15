@@ -1,23 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Layout, PageHeader, Section } from "@/components/Layout";
+import { Layout, PageHeader, Section, Code } from "@/components/Layout";
 
 export const Route = createFileRoute("/punishments")({
   head: () => ({
     meta: [
-      { title: "Punishment Guidelines — MC SALES Staff" },
+      { title: "Punishment Guidelines / MC SALES Staff" },
       { name: "description", content: "Punishment ladder and rules for MC SALES staff." },
-      { property: "og:title", content: "Punishment Guidelines — MC SALES Staff" },
-      { property: "og:description", content: "Punishment ladder and rules for MC SALES staff." },
     ],
   }),
   component: PunishmentsPage,
 });
 
 const ladder = [
-  { offense: "Minor spam / off-topic", action: "Warn → 10m mute → 1h mute" },
-  { offense: "Excessive caps, mild toxicity", action: "Warn → 30m mute → 1h mute" },
-  { offense: "Harassment / slurs", action: "1d mute → 7d mute → ban" },
-  { offense: "Advertising / self-promo", action: "Warn → kick → ban" },
+  { offense: "Minor spam / off-topic", action: "Warn, 10m mute, 1h mute" },
+  { offense: "Excessive caps, mild toxicity", action: "Warn, 30m mute, 1h mute" },
+  { offense: "Harassment / slurs", action: "1d mute, 7d mute, ban" },
+  { offense: "Advertising / self-promo", action: "Warn, kick, ban" },
   { offense: "NSFW / gore", action: "Permanent ban" },
   { offense: "Doxxing / threats", action: "Permanent ban" },
   { offense: "Ban evasion", action: "Permanent ban on all accounts" },
@@ -34,25 +32,29 @@ function PunishmentsPage() {
       />
 
       <Section title="Use the tools">
-        <p>Issue punishments via the right-click <strong className="text-foreground">Apps → Punish</strong> menu, or <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">/punish</code>.</p>
-        <p>If you don't have ban permissions, use <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">/ban_request</code>.</p>
-        <p>Check prior history with <code className="rounded bg-muted px-1.5 py-0.5 text-xs text-foreground">/punishmenthistory</code> before deciding severity.</p>
+        <p>Issue punishments via the right-click <strong className="text-foreground">Apps then Punish</strong> menu, or <Code>/punish</Code>.</p>
+        <p>If you don't have ban permissions, use <Code>/ban_request</Code>.</p>
+        <p>Check prior history with <Code>/punishmenthistory</Code> before deciding severity.</p>
       </Section>
 
       <Section title="Standard ladder">
-        <div className="overflow-hidden rounded-lg border border-border">
+        <div className="overflow-hidden rounded-xl border border-border bg-card/60 backdrop-blur">
           <table className="w-full text-left text-sm">
-            <thead className="bg-muted/50 text-foreground">
+            <thead className="bg-secondary/60 text-foreground">
               <tr>
-                <th className="px-4 py-2 font-medium">Offense</th>
-                <th className="px-4 py-2 font-medium">Action</th>
+                <th className="px-4 py-3 font-semibold">Offense</th>
+                <th className="px-4 py-3 font-semibold">Action</th>
               </tr>
             </thead>
             <tbody>
-              {ladder.map((row) => (
-                <tr key={row.offense} className="border-t border-border">
-                  <td className="px-4 py-2 text-foreground">{row.offense}</td>
-                  <td className="px-4 py-2">{row.action}</td>
+              {ladder.map((row, i) => (
+                <tr
+                  key={row.offense}
+                  className="border-t border-border transition-colors hover:bg-primary/5"
+                  style={{ animation: "var(--animate-fade-up)", animationDelay: `${i * 30}ms` }}
+                >
+                  <td className="px-4 py-3 text-foreground">{row.offense}</td>
+                  <td className="px-4 py-3 text-muted-foreground">{row.action}</td>
                 </tr>
               ))}
             </tbody>
