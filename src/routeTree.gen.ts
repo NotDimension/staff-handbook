@@ -10,15 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TicketsRouteImport } from './routes/tickets'
+import { Route as StaffRouteImport } from './routes/staff'
+import { Route as RulesRouteImport } from './routes/rules'
 import { Route as RolesRouteImport } from './routes/roles'
 import { Route as QuotaRouteImport } from './routes/quota'
 import { Route as PunishmentsRouteImport } from './routes/punishments'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as CommandsRouteImport } from './routes/commands'
 import { Route as IndexRouteImport } from './routes/index'
 
 const TicketsRoute = TicketsRouteImport.update({
   id: '/tickets',
   path: '/tickets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RulesRoute = RulesRouteImport.update({
+  id: '/rules',
+  path: '/rules',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RolesRoute = RolesRouteImport.update({
@@ -41,6 +54,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommandsRoute = CommandsRouteImport.update({
+  id: '/commands',
+  path: '/commands',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -49,50 +67,83 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/commands': typeof CommandsRoute
   '/faq': typeof FaqRoute
   '/punishments': typeof PunishmentsRoute
   '/quota': typeof QuotaRoute
   '/roles': typeof RolesRoute
+  '/rules': typeof RulesRoute
+  '/staff': typeof StaffRoute
   '/tickets': typeof TicketsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/commands': typeof CommandsRoute
   '/faq': typeof FaqRoute
   '/punishments': typeof PunishmentsRoute
   '/quota': typeof QuotaRoute
   '/roles': typeof RolesRoute
+  '/rules': typeof RulesRoute
+  '/staff': typeof StaffRoute
   '/tickets': typeof TicketsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/commands': typeof CommandsRoute
   '/faq': typeof FaqRoute
   '/punishments': typeof PunishmentsRoute
   '/quota': typeof QuotaRoute
   '/roles': typeof RolesRoute
+  '/rules': typeof RulesRoute
+  '/staff': typeof StaffRoute
   '/tickets': typeof TicketsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/faq' | '/punishments' | '/quota' | '/roles' | '/tickets'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/faq' | '/punishments' | '/quota' | '/roles' | '/tickets'
-  id:
-    | '__root__'
+  fullPaths:
     | '/'
+    | '/commands'
     | '/faq'
     | '/punishments'
     | '/quota'
     | '/roles'
+    | '/rules'
+    | '/staff'
+    | '/tickets'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/commands'
+    | '/faq'
+    | '/punishments'
+    | '/quota'
+    | '/roles'
+    | '/rules'
+    | '/staff'
+    | '/tickets'
+  id:
+    | '__root__'
+    | '/'
+    | '/commands'
+    | '/faq'
+    | '/punishments'
+    | '/quota'
+    | '/roles'
+    | '/rules'
+    | '/staff'
     | '/tickets'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CommandsRoute: typeof CommandsRoute
   FaqRoute: typeof FaqRoute
   PunishmentsRoute: typeof PunishmentsRoute
   QuotaRoute: typeof QuotaRoute
   RolesRoute: typeof RolesRoute
+  RulesRoute: typeof RulesRoute
+  StaffRoute: typeof StaffRoute
   TicketsRoute: typeof TicketsRoute
 }
 
@@ -103,6 +154,20 @@ declare module '@tanstack/react-router' {
       path: '/tickets'
       fullPath: '/tickets'
       preLoaderRoute: typeof TicketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rules': {
+      id: '/rules'
+      path: '/rules'
+      fullPath: '/rules'
+      preLoaderRoute: typeof RulesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/roles': {
@@ -133,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/commands': {
+      id: '/commands'
+      path: '/commands'
+      fullPath: '/commands'
+      preLoaderRoute: typeof CommandsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -145,10 +217,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CommandsRoute: CommandsRoute,
   FaqRoute: FaqRoute,
   PunishmentsRoute: PunishmentsRoute,
   QuotaRoute: QuotaRoute,
   RolesRoute: RolesRoute,
+  RulesRoute: RulesRoute,
+  StaffRoute: StaffRoute,
   TicketsRoute: TicketsRoute,
 }
 export const routeTree = rootRouteImport
