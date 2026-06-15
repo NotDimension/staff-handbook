@@ -4,10 +4,8 @@ import { Layout, PageHeader } from "@/components/Layout";
 export const Route = createFileRoute("/roles")({
   head: () => ({
     meta: [
-      { title: "Roles & Responsibilities — MC SALES Staff" },
+      { title: "Roles & Responsibilities / MC SALES Staff" },
       { name: "description", content: "What every staff rank does at MC SALES." },
-      { property: "og:title", content: "Roles & Responsibilities — MC SALES Staff" },
-      { property: "og:description", content: "What every staff rank does at MC SALES." },
     ],
   }),
   component: RolesPage,
@@ -97,13 +95,17 @@ function RolesPage() {
 
       <div className="space-y-4">
         {roles.map((role, i) => (
-          <div key={role.name} className="rounded-lg border border-border bg-card p-5">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-base font-semibold tracking-tight text-card-foreground">{role.name}</h2>
-              <span className="text-xs text-muted-foreground">Tier {i + 1}</span>
+          <div
+            key={role.name}
+            className="card-hover rounded-xl border border-border bg-card/60 backdrop-blur p-6"
+            style={{ animation: "var(--animate-fade-up)", animationDelay: `${i * 60}ms` }}
+          >
+            <div className="flex items-baseline justify-between gap-4 mb-1">
+              <h2 className="text-lg font-semibold tracking-tight text-card-foreground">{role.name}</h2>
+              <span className="text-xs font-medium uppercase tracking-widest text-primary">Tier {i + 1}</span>
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">{role.summary}</p>
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground">{role.summary}</p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground marker:text-primary/60">
               {role.duties.map((d) => (
                 <li key={d}>{d}</li>
               ))}
