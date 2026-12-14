@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
+import { sections as cards } from "@/lib/handbook-sections";
 import splash from "@/assets/mc-splash.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -12,16 +13,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const cards = [
-  { to: "/rules", title: "Staff Rules", desc: "Conduct standards every staff member follows." },
-  { to: "/quota", title: "Quota", desc: "Weekly activity expectations and how points work." },
-  { to: "/tickets", title: "Ticket Procedures", desc: "How to claim, handle, and close tickets." },
-  { to: "/punishments", title: "Punishment Guidelines", desc: "Warns, mutes, kicks, bans, strikes." },
-  { to: "/roles", title: "Roles & Responsibilities", desc: "From Helper to Head Admin." },
-  { to: "/commands", title: "Commands", desc: "Every staff and management command." },
-  { to: "/staff", title: "Current Staff", desc: "Who's running the team right now." },
-  { to: "/faq", title: "FAQ", desc: "Common staff questions answered." },
-] as const;
+
 
 function Index() {
   return (

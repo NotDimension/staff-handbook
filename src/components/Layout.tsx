@@ -1,17 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-const nav = [
-  { to: "/", label: "Home" },
-  { to: "/rules", label: "Rules" },
-  { to: "/quota", label: "Quota" },
-  { to: "/tickets", label: "Tickets" },
-  { to: "/punishments", label: "Punishments" },
-  { to: "/roles", label: "Roles" },
-  { to: "/commands", label: "Commands" },
-  { to: "/staff", label: "Staff" },
-  { to: "/faq", label: "FAQ" },
-] as const;
+import { navigation as nav } from "@/lib/handbook-sections";
 
 function CartLogo({ className = "h-7 w-7" }: { className?: string }) {
   return (
